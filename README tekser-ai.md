@@ -13,32 +13,31 @@
 
 ## Executive Summary
 
-**tekser ai** (*"tekser"* means *"check"* in Kazakh) is a B2C financial-risk shield and counter-offer simulator for US working adults and IT specialists (ages 25–45).
-
-Every year, independent contractors, tech employees, and urban renters sign contracts whose headline figure hides thousands of dollars in silent structural leakage—from **Net-60 payment float** and **uncapped revisions** to **unprorated signing-bonus clawbacks**, **void non-competes**, and **mandatory apartment junk fees**.
-
-**tekser ai** translates fine print into exact, auditable dollars in under 60 seconds:
-1. **Prices hidden contract traps** using 100% deterministic TypeScript financial math (`src/lib/quant/engine.ts`) and verified 2026 US state statutes (`CA`, `TX`, `NY`, `FL`, `IL`, `WA`, `MA`).
-2. **Simulates fair counter-offers at 60fps** (`<1ms` client recomputation, `$0.00` marginal AI cost per slider move).
-3. **Generates ready-to-send negotiation scripts**, protective clause redlines, and post-signature **Scope Change Order** / **Late-Fee Demand** notices.
+Tekser.ai is a b2c financial risk shield and counteroffer simulator for u.s. Working adults and it specialists aged 25–45. Every year independent contractors, tech workers, and urban renters enter contracts that conceal thousands of dollars from them – in Net-60 payment floats, uncapable revisions, unpro-rated signing bonus claw backs, void non-compete clauses, mandatory apartment junk fees etc. The tekser.ai platform converts fine print into precise, measurable dollars within 60 seconds as follows:
+1. Hides price related contract traps via 100% deterministically written TypeScript financial calculations (engine.ts).
+2. Simulates fair counteroffers in 60 fps (<1 ms client recomputation, $0.00 incremental cost per slider movement);
+3. Generates ready-to-send negotiation scripts, protective clause red lines and post signature scope change orders/late fee demands.
 
 ---
 
-## 1. 45-Second Jury Evaluation Walkthrough (Zero Login)
+## 1. 45 second jury evaluation walk through (no login required)
 
-Judges can test the entire end-to-end production flow in an Incognito window with **zero sign-up wall, zero bank linking, and zero hardcoded calculation outputs**:
+The Judges will be able to test the entire end-to-end production process for the application in an Incognito browser session without having to create a user account, link a banking institution or use pre-calculated output values:
 
-1. **Landing & Choreographed Intro (`/` — `0s to 10s`):**
-   - Watch the 3.2-second choreographed brand intro (`Check. Counter. Get paid.`) fly into the top-left header, followed by the full-bleed marquee and interactive Hero preview.
-2. **Upload or 1-Click Preset (`#upload` — `10s to 20s`):**
-   - Scroll to the **Upload Contract** section: select a Specialist Role, Tech Stack, Seniority Level (`Junior` / `Middle` / `Senior`), and US State—or click **`Load Sample Bad Offer`** / drop any `.pdf`, `.docx`, `.txt`, or `.md` agreement—then click **`Check! →`** in the bottom-right corner.
-3. **Dedicated Visual Analytics Workspace (`/analyze` — `20s to 35s`):**
-   - Inspect the **3-Step Visual Money Story**, the **4 Headline KPI Cards** (Deal Health Score `38/100 → 88/100`, Headline vs. True Net Value, Effective Hourly Rate Collapse `$85.00/hr → $41.72/hr`, and the "Template Locked" Markup Shield `$11,659.28`), and the **Recharts Stacked Waterfall**.
-   - Drag the **60fps What-If Counter-Offer Sliders** (or click **`Get a fair counter-offer →`**) and watch **+$2,493.80 in recovered cash** update instantaneously across all charts and negotiation emails.
-   - Switch the US State dropdown (`CA ↔ TX ↔ NY ↔ FL`) on the `$145,000` Tech Job Offer or `$2,950/mo` Lease to see **2026 statutory alerts** fire in real time (`Cal. Bus. & Prof. Code § 16600` voiding non-competes in CA; `Cal. Civ. Code § 1950.5` AB 12 flagging `$2,950` illegal excess security deposits).
-4. **Post-Sign Retention Ledger & B2C Checkout (`#deals` & `#pricing` — `35s to 45s`):**
-   - In the **Active Deal Ledger**, click **`+ Log client revision`** twice (`3/2 Over cap`) to unlock a 1-click **+$510 Scope Change Order Invoice** generator.
-   - In **Pricing (`#pricing`)**, click any plan (`$24/mo`, `$199/yr`, `$49 once`) to test the interactive checkout modal supporting **Visa/Mastercard, Apple Pay, Google Pay, Stripe/PayPal, and Kaspi QR**.
+### landing page & choreographed intro ( / -- 0 s to 10 s):
+- take note of how the brand introduction ("check. Counter. Get paid.") takes place over a period of three point two seconds. Following this is the fully-bleed marquee and Hero preview with interactive components.
+
+### upload or 1-click preset (#upload -- 10 s to 20 s):
+- move down to the **upload contract** area and choose a specialist type, technology stack, and a US state level of seniority (junior, middle, or senior) -- or click **`load sample bad offer`** / drag/drop any pdf, docx, txt, or md agreement -- then click **`check! →`** in lower right-hand corner.
+
+### dedicated visual analytics workspace (/analyze -- 20 s to 35 s):
+- view the **visual money story**, the **4 Headline kpi cards** (deal health score *38/100* → *88/100*, Headline vs. True Net Value, effective hourly Rate collapse *85.00/hour*→*41.72/hour*, and the "Template Locked" Markup Shield *$11,659.28*) and the **Recharts stacked waterfall**.
+- use the **60fps what-if Counter-Offer Sliders** (or click **`get a fair counter-offer →`**) and view **+$2,493.80 in recovered money** instantly reflected throughout all charts and negotiation emails.
+- click the **US state** dropdown menu (**CA ↔ TX ↔ NY ↔ fl**) on the **145,000**TechJobOfferor**2,950/mo** Lease to see **2026 statutory alerts** fire off immediately (**cal. Bus. & prof. Code § 16600**: voiding non-compete clauses in california; **cal. Civ. Code § 1950.5**: flagging illegal excess security deposits in amounts exceeding **ab 12**: *$2,950*)
+
+### post sign retention ledger & b2c checkout (#deals & #Pricing -- 35 s to 45 s):
+- on the **active deal ledger**, click **`+ Log client revision`** twice (3/2 over cap) to activate the one-click **+$510 scope change order invoice generator**.
+- in **Pricing (#Pricing)**, click any plan ($24/mo, $199/yr, $49 one time) to test the interactive checkout modal accepting **Visa/Mastercard, Apple Pay, google pay, stripe/paypal and Kaspi QR**
 
 ---
 
