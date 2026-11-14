@@ -27,6 +27,7 @@ import { ReviewsCarousel } from "./ReviewsCarousel";
 const dataset = presetsJson as PresetsDataset;
 export const STORAGE_KEY_WORKSPACE = "tekser_workspace_state_v1";
 export const STORAGE_KEY_LEDGER = "tekser_active_ledger_v1";
+export const SESSION_KEY_RETURN_SKIP = "tekser_skip_intro_once_v1";
 
 export type SpecialistLevel = "Junior" | "Middle" | "Senior";
 
@@ -172,6 +173,38 @@ function buildInitialLedgerFromPresets(): ActiveDealLedgerItem[] {
   }));
 }
 
+function extractReadableUploadText(
+  rawResult: string,
+  fileName: string
+): { text: string; notice: string | null } {
+  const isBinaryContainer =
+    rawResult.startsWith("%PDF-") || rawResult.startsWith("PK\u0003\u0004");
+
+  if (!isBinaryContainer) {
+    return { text: rawResult.slice(0, 25000), notice: null };
+  }
+
+  const readableChunks =
+    rawResult.match(/[A-Za-z0-9$%.,;:'"()\-\/\s]{12,}/g) ?? [];
+  const cleaned = readableChunks
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 25000);
+
+  if (cleaned.length >= 60) {
+    return {
+      text: cleaned,
+      notice: `Extracted readable text segments from ${fileName}. Review text below or paste plain text if compressed.`,
+    };
+  }
+
+  return {
+    text: "",
+    notice: `${fileName} is a compressed binary PDF/DOCX. Please paste the contract text below or upload a .TXT / .MD file.`,
+  };
+}
+
 export function TekserWorkspace() {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -195,6 +228,7 @@ export function TekserWorkspace() {
   const [specialistLevel, setSpecialistLevel] =
     useState<SpecialistLevel>("Senior");
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
+  const [uploadNotice, setUploadNotice] = useState<string | null>(null);
   const [isDraggingOver, setIsDraggingOver] = useState(false);
 
   const [ledgerItems, setLedgerItems] = useState<ActiveDealLedgerItem[]>(() =>
@@ -207,6 +241,12 @@ export function TekserWorkspace() {
 
   useEffect(() => {
     try {
+      const skipOnce = window.sessionStorage.getItem(SESSION_KEY_RETURN_SKIP);
+      if (skipOnce === "1") {
+        window.sessionStorage.removeItem(SESSION_KEY_RETURN_SKIP);
+        setShowIntro(false);
+      }
+
       const savedWorkspace = window.localStorage.getItem(STORAGE_KEY_WORKSPACE);
       if (savedWorkspace) {
         const parsed = JSON.parse(savedWorkspace) as StoredWorkspaceState;
@@ -301,6 +341,7 @@ export function TekserWorkspace() {
     setBaselineParams(preset.params);
     setCounterOfferOverrides(preset.recommendedCounterOffer);
     setUploadedFileName(null);
+    setUploadNotice(null);
     setActiveLedgerId(`ledger-${preset.id}`);
   }, []);
 
@@ -317,20 +358,31 @@ export function TekserWorkspace() {
     setUploadedFileName(file.name);
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === "string" && reader.result.trim().length > 15) {
-        setRawText(reader.result.slice(0, 25000));
-        setActivePresetId(null);
-      } else {
-        setRawText(
-          `UPLOADED CONTRACT DOCUMENT: ${file.name}\nRole: ${specialistLevel} ${specialistRole} (${specialistStack})\n\n` +
-            rawText
+      if (typeof reader.result === "string") {
+        const { text, notice } = extractReadableUploadText(
+          reader.result,
+          file.name
         );
+        setUploadNotice(notice);
+        if (text.length >= 20) {
+          setRawText(text);
+          setActivePresetId(null);
+        }
       }
     };
     reader.readAsText(file);
   };
 
   const handleProceedToAnalyzePage = useCallback(() => {
+    if (rawText.trim().length < 20) {
+      setUploadNotice(
+        "Please paste at least 20 characters of contract text (or select a preset above) before running Check!."
+      );
+      const uploadEl = document.getElementById("upload");
+      uploadEl?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
     try {
       const payload: StoredWorkspaceState = {
         activePresetId,
@@ -905,7 +957,7 @@ export function TekserWorkspace() {
                   <p className="mt-3 text-[16px] font-bold text-[#111014]">
                     {uploadedFileName
                       ? `Loaded: ${uploadedFileName}`
-                      : "Drop your contract or offer (PDF, DOCX, TXT)"}
+                      : "Drop your contract or offer (.TXT, .MD, .PDF)"}
                   </p>
                   <p className="mt-1 text-[13px] text-[#6B6A73]">
                     Or browse from your computer — processed with zero login
@@ -951,12 +1003,19 @@ export function TekserWorkspace() {
                       rows={6}
                       value={rawText}
                       onChange={(e) => {
+                        setUploadNotice(null);
                         setRawText(e.target.value.slice(0, 25000));
                         setActivePresetId(null);
                       }}
                       placeholder="Paste your job offer, freelance SOW, or apartment lease clauses here..."
                       className="mt-2 w-full rounded-[14px] border border-[#CFCED6] bg-[#F6F6F8] p-4 font-mono text-[13px] leading-[21px] text-[#111014] focus:border-[#6E56FF] focus:bg-white focus:outline-none"
                     />
+
+                    {uploadNotice && (
+                      <div className="mt-2.5 rounded-[10px] border border-[#B54708]/25 bg-[#FFF6E5] px-3 py-2 text-[12px] font-medium text-[#B54708]">
+                        {uploadNotice}
+                      </div>
+                    )}
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#E3E2E8] pt-4">
@@ -1019,7 +1078,7 @@ export function TekserWorkspace() {
           </div>
         </section>
 
-        {/* SECTION 6: Ink Footer (#111014) with Real Team LinkedIn & Gmail Contacts */}
+        {/* SECTION 6: Ink Footer (#111014) */}
         <footer id="contact" className="bg-[#111014] text-white">
           <div className="mx-auto max-w-[1200px] px-6 py-16 sm:px-10">
             <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-12 lg:grid-cols-12">
@@ -1095,7 +1154,6 @@ export function TekserWorkspace() {
                 </ul>
               </div>
 
-              {/* Contact Us Column with Real LinkedIn & Gmail for Yersultan & Amir */}
               <div className="lg:col-span-5">
                 <p className="text-[13px] font-semibold tracking-[0.06em] text-[#B3A6FF] uppercase">
                   CONTACT US · AY COMPANY TEAM
@@ -1105,7 +1163,6 @@ export function TekserWorkspace() {
                 </p>
 
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {/* Yersultan Yerkebulanuly */}
                   <div className="rounded-[16px] border border-white/15 bg-white/5 p-4">
                     <p className="text-[14px] font-bold text-white">
                       Yersultan Yerkebulanuly
@@ -1162,7 +1219,6 @@ export function TekserWorkspace() {
                     </div>
                   </div>
 
-                  {/* Amir Bushumbayev */}
                   <div className="rounded-[16px] border border-white/15 bg-white/5 p-4">
                     <p className="text-[14px] font-bold text-white">
                       Amir Bushumbayev

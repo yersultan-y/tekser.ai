@@ -26,12 +26,12 @@ const REVIEWS: ReviewItem[] = [
     badgeText: "+$19K salary",
     badgeVariant: "safe",
     candidatePaths: [
+      "/zhanibek.jpg",
+      "/zhanibek.png",
+      "/zhanibek.jpeg",
       "/zhanibek.webp",
-      "/zhanibek.webp",
-      "/zhanibek.webp",
-      "/zhanibek.webp",
-      "/reviews/zhanibek.webp",
-      "/reviews/zhanibek.webp",
+      "/reviews/zhanibek.jpg",
+      "/reviews/zhanibek.png",
     ],
     initials: "ZS",
     quoteEn:
@@ -48,7 +48,7 @@ const REVIEWS: ReviewItem[] = [
     badgeText: "Protected SOW",
     badgeVariant: "violet",
     candidatePaths: [
-      "/arman.webp",
+      "/arman.jpg",
       "/arman.png",
       "/arman.jpeg",
       "/arman.webp",
@@ -70,7 +70,7 @@ const REVIEWS: ReviewItem[] = [
     badgeText: "Saved from scam",
     badgeVariant: "safe",
     candidatePaths: [
-      "/eduard.webp",
+      "/eduard.jpg",
       "/eduard.png",
       "/eduard.jpeg",
       "/eduard.webp",
@@ -163,7 +163,7 @@ function ReviewCard({
 }
 
 export function ReviewsCarousel() {
-  const [lang, setLang] = useState<"EN" | "RU">("RU");
+  const [lang, setLang] = useState<"EN" | "RU">("EN");
 
   return (
     <section
@@ -186,17 +186,6 @@ export function ReviewsCarousel() {
           <div className="flex items-center gap-1 rounded-[14px] border border-[#E3E2E8] bg-white p-1">
             <button
               type="button"
-              onClick={() => setLang("RU")}
-              className={`rounded-[10px] px-3 py-1 text-[13px] font-semibold transition-colors ${
-                lang === "RU"
-                  ? "bg-[#111014] text-white"
-                  : "text-[#6B6A73] hover:text-[#111014]"
-              }`}
-            >
-              RU
-            </button>
-            <button
-              type="button"
               onClick={() => setLang("EN")}
               className={`rounded-[10px] px-3 py-1 text-[13px] font-semibold transition-colors ${
                 lang === "EN"
@@ -206,11 +195,22 @@ export function ReviewsCarousel() {
             >
               EN
             </button>
+            <button
+              type="button"
+              onClick={() => setLang("RU")}
+              className={`rounded-[10px] px-3 py-1 text-[13px] font-semibold transition-colors ${
+                lang === "RU"
+                  ? "bg-[#111014] text-white"
+                  : "text-[#6B6A73] hover:text-[#111014]"
+              }`}
+            >
+              RU
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Right-to-Left Infinite Carousel Track (3x repeated for seamless wide-screen loop) */}
+      {/* Right-to-Left Infinite Carousel Track */}
       <div className="relative mt-10 w-full overflow-hidden py-2">
         <div className="animate-tekser-carousel">
           {[0, 1, 2].map((groupIdx) => (

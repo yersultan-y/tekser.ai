@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 interface IntroSplashAnimationProps {
   onComplete: () => void;
@@ -22,9 +22,21 @@ export function IntroSplashAnimation({
     scale: number;
   } | null>(null);
 
+  const handleSkip = useCallback(() => {
+    document.body.style.overflow = "";
+    onComplete();
+  }, [onComplete]);
+
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
+        handleSkip();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
 
     const timers: Array<ReturnType<typeof setTimeout>> = [];
 
@@ -110,7 +122,7 @@ export function IntroSplashAnimation({
       }, 2600)
     );
 
-    // Complete at exactly 3.20s (3200ms)
+    // Complete at 3.20s
     timers.push(
       setTimeout(() => {
         document.body.style.overflow = previousOverflow;
@@ -120,9 +132,10 @@ export function IntroSplashAnimation({
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
       timers.forEach((t) => clearTimeout(t));
     };
-  }, [onComplete]);
+  }, [onComplete, handleSkip]);
 
   const visibleBrand = BRAND_TEXT.slice(0, brandChars);
   const tekserPart = visibleBrand.slice(0, 6);
@@ -131,9 +144,10 @@ export function IntroSplashAnimation({
 
   return (
     <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-50 flex items-center justify-center transition-colors duration-600 ${
-        frame === 6 ? "bg-white/0" : "bg-white"
+      onClick={handleSkip}
+      aria-label="tekser ai intro animation (click to skip)"
+      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center transition-colors duration-600 ${
+        frame === 6 ? "pointer-events-none bg-white/0" : "bg-white"
       }`}
     >
       <div
@@ -148,7 +162,6 @@ export function IntroSplashAnimation({
         }}
         className="flex flex-col items-center justify-center"
       >
-        {/* Horizontal Lockup Container (Original Shield Logo + Typewriter Brand) */}
         <div className="flex items-center justify-center transition-all duration-350">
           <div
             className={`transition-transform duration-350 ${
@@ -160,17 +173,14 @@ export function IntroSplashAnimation({
               viewBox="0 0 40 44"
               fill="none"
             >
-              {/* Shield Body (#111014) */}
               <path
                 d="M6 3C3.79086 3 2 4.79086 2 7V21.5C2 31.4 10.1 38.6 18.6 41.6C19.5 41.9 20.5 41.9 21.4 41.6C29.9 38.6 38 31.4 38 21.5V15L26 3H6Z"
                 fill="#111014"
               />
-              {/* Folded Page Corner (#6E56FF) */}
               <path
                 d="M26 3L38 15H29C27.3431 15 26 13.6569 26 12V3Z"
                 fill="#6E56FF"
               />
-              {/* Original Checkmark Always Present (#FFFFFF) */}
               <path
                 d="M13.5 22.5L18 27L27 17.5"
                 stroke="#FFFFFF"
@@ -181,7 +191,6 @@ export function IntroSplashAnimation({
             </svg>
           </div>
 
-          {/* Frame 3+: Typewriter "tekser.ai" */}
           <div
             className={`overflow-hidden transition-all duration-350 ${
               brandChars > 0
@@ -199,7 +208,6 @@ export function IntroSplashAnimation({
           </div>
         </div>
 
-        {/* Frame 4 & 5: Typewriter & Reverse-Typewriter Slogan */}
         <div className="mt-6 flex h-10 items-center justify-center">
           {(frame === 4 || frame === 5) && visibleSlogan.length > 0 && (
             <p className="inline-flex items-center font-mono text-[18px] font-semibold tracking-[-0.01em] text-[#55545C] sm:text-[24px]">
@@ -209,6 +217,19 @@ export function IntroSplashAnimation({
           )}
         </div>
       </div>
+
+      {frame !== 6 && (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleSkip();
+          }}
+          className="fixed right-6 bottom-6 rounded-[10px] border border-[#E3E2E8] bg-[#F6F6F8] px-3 py-1.5 text-[12px] font-semibold text-[#55545C] transition-colors hover:bg-[#EEEEF2] hover:text-[#111014]"
+        >
+          Skip intro
+        </button>
+      )}
     </div>
   );
 }

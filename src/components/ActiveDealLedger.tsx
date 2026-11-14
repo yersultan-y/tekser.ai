@@ -39,6 +39,9 @@ export function ActiveDealLedger({
   const selectedItem =
     ledgerItems.find((item) => item.id === activeLedgerId) ?? ledgerItems[0];
 
+  const isSowDeal = selectedItem?.dealType === "FREELANCE_SOW";
+  const isLeaseDeal = selectedItem?.dealType === "APARTMENT_LEASE";
+
   const stateRule = getStateRule(
     selectedItem?.stateCode ?? currentComparison.baseline.stateCode
   );
@@ -109,7 +112,8 @@ export function ActiveDealLedger({
             POST-SIGN RETENTION LEDGER · LOCALSTORAGE SAVED
           </span>
           <h3 className="mt-1 text-[20px] leading-[28px] font-bold tracking-[-0.02em] text-[#111014] sm:text-[24px] sm:leading-[32px]">
-            Protect your deal <span className="text-[#6E56FF]">after</span> you sign
+            Protect your deal <span className="text-[#6E56FF]">after</span> you
+            sign
           </h3>
         </div>
 
@@ -173,7 +177,7 @@ export function ActiveDealLedger({
 
       {selectedItem && (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* 1. Scope-Creep Revision Burn Meter */}
+          {/* 1. Scope-Creep Revision Burn Meter (SOW) / Milestone Check (Offer & Lease) */}
           <div
             className={`rounded-[14px] border p-5 transition-colors ${
               isOverRevCap
@@ -183,7 +187,9 @@ export function ActiveDealLedger({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[15px] font-bold text-[#111014]">
-                1. Revision burn meter
+                {isSowDeal
+                  ? "1. Revision burn meter"
+                  : "1. Deliverable & cliff checkpoints"}
               </span>
               <span
                 className={`tabular-nums inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${
@@ -194,7 +200,7 @@ export function ActiveDealLedger({
               >
                 {isOverRevCap
                   ? `✕ ${revUsed}/${revAllowed} Over cap`
-                  : `✓ ${revUsed}/${revAllowed} Rounds`}
+                  : `✓ ${revUsed}/${revAllowed} Logged`}
               </span>
             </div>
 
@@ -215,7 +221,7 @@ export function ActiveDealLedger({
                 onClick={() => onLogRevisionUsed(selectedItem.id)}
                 className="h-9 rounded-[10px] bg-[#111014] px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#2A2930]"
               >
-                + Log client revision
+                {isSowDeal ? "+ Log client revision" : "+ Log milestone check"}
               </button>
               {revUsed > 1 && (
                 <button
@@ -228,7 +234,7 @@ export function ActiveDealLedger({
               )}
             </div>
 
-            {isOverRevCap && (
+            {isSowDeal && isOverRevCap && (
               <button
                 type="button"
                 onClick={() => setPreviewKind("change-order")}
@@ -253,7 +259,10 @@ export function ActiveDealLedger({
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-[15px] font-bold text-[#111014]">
-                2. Invoice float countdown
+                2.{" "}
+                {isSowDeal
+                  ? "Invoice float countdown"
+                  : "Payout / bonus countdown"}
               </span>
               <span
                 className={`tabular-nums inline-flex h-7 items-center rounded-full px-3 text-[13px] font-semibold ${
@@ -269,8 +278,11 @@ export function ActiveDealLedger({
             </div>
 
             <p className="tabular-nums mt-2.5 text-[14px] leading-[22px] text-[#55545C]">
-              Milestone: <strong className="text-[#111014]">${milestoneAmt.toLocaleString("en-US")}</strong> ·
-              Daily float:{" "}
+              Tracked payout:{" "}
+              <strong className="text-[#111014]">
+                ${milestoneAmt.toLocaleString("en-US")}
+              </strong>{" "}
+              · Daily float:{" "}
               <strong className="text-[#B54708]">
                 ${dailyFloatBurn.toFixed(2)}/day
               </strong>{" "}
@@ -289,45 +301,67 @@ export function ActiveDealLedger({
               >
                 Simulate +5 days →
               </button>
-              <button
-                type="button"
-                onClick={() => setPreviewKind("late-fee")}
-                className="h-9 rounded-[10px] bg-[#6E56FF] px-3 text-[13px] font-semibold text-white hover:bg-[#5A41F0]"
-              >
-                1.5% late-fee notice
-              </button>
+              {isSowDeal && (
+                <button
+                  type="button"
+                  onClick={() => setPreviewKind("late-fee")}
+                  className="h-9 rounded-[10px] bg-[#6E56FF] px-3 text-[13px] font-semibold text-white hover:bg-[#5A41F0]"
+                >
+                  1.5% late-fee notice
+                </button>
+              )}
             </div>
           </div>
 
-          {/* 3. Lease Notice & Statutory Deposit Return Timer */}
+          {/* 3. State Statutory Guardrail & Deposit Return Timer */}
           <div className="rounded-[14px] border border-[#E3E2E8] bg-[#FBFBFC] p-5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[15px] font-bold text-[#111014]">
-                3. {stateRule.stateName} deposit timer
+                3. {stateRule.stateName} statutory shield
               </span>
               <span className="tabular-nums inline-flex h-7 items-center rounded-full bg-[#E9E5FF] px-3 text-[13px] font-semibold text-[#4A33D9]">
-                {stateRule.depositReturnSummary}
+                {isLeaseDeal
+                  ? stateRule.depositReturnSummary
+                  : stateRule.stateCode}
               </span>
             </div>
 
             <p className="mt-2.5 text-[14px] leading-[22px] text-[#55545C]">
-              Opt-out notice buffer:{" "}
-              <strong className="tabular-nums text-[#111014]">
-                {selectedItem.leaseNoticeWindowDaysRemaining || 58} days
-              </strong>{" "}
-              · Remedy:{" "}
-              <strong className="text-[#111014]">
-                {stateRule.badFaithDepositMultiplierLabel}
-              </strong>
+              {isLeaseDeal ? (
+                <>
+                  Opt-out notice buffer:{" "}
+                  <strong className="tabular-nums text-[#111014]">
+                    {selectedItem.leaseNoticeWindowDaysRemaining} days
+                  </strong>{" "}
+                  · Remedy:{" "}
+                  <strong className="text-[#111014]">
+                    {stateRule.badFaithDepositMultiplierLabel}
+                  </strong>
+                </>
+              ) : (
+                <>
+                  Non-compete rule:{" "}
+                  <strong className="text-[#111014]">
+                    {stateRule.nonCompeteSummary}
+                  </strong>{" "}
+                  ({stateRule.statutoryCitations.nonCompete})
+                </>
+              )}
             </p>
 
-            <button
-              type="button"
-              onClick={() => setPreviewKind("deposit-demand")}
-              className="mt-4 h-9 w-full rounded-[10px] border border-[#D3CBFF] bg-[#F4F2FF] px-3 text-[13px] font-semibold text-[#4A33D9] transition-colors hover:bg-[#E9E5FF]"
-            >
-              Preview {stateRule.stateCode} statutory deposit demand
-            </button>
+            {isLeaseDeal ? (
+              <button
+                type="button"
+                onClick={() => setPreviewKind("deposit-demand")}
+                className="mt-4 h-9 w-full rounded-[10px] border border-[#D3CBFF] bg-[#F4F2FF] px-3 text-[13px] font-semibold text-[#4A33D9] transition-colors hover:bg-[#E9E5FF]"
+              >
+                Preview {stateRule.stateCode} statutory deposit demand
+              </button>
+            ) : (
+              <div className="mt-4 rounded-[10px] border border-[#E3E2E8] bg-white px-3 py-2 text-[12px] font-medium text-[#55545C]">
+                Active citation: {stateRule.statutoryCitations.deposit}
+              </div>
+            )}
           </div>
         </div>
       )}

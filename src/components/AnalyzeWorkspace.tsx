@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import presetsJson from "@/data/presets.json";
 import { compareBaselineVsCounterOffer } from "@/lib/quant/engine";
+import { parseContractDeterministicFallback } from "@/lib/quant/fallbackParser";
 import { MANDATORY_REGULATORY_DISCLAIMER } from "@/lib/quant/scriptGenerator";
 import { US_MACRO_CONSTANTS_2026, getStateRule } from "@/lib/quant/usStateRules";
 import type {
@@ -23,6 +24,7 @@ import { MicroDiagnosticBar } from "./MicroDiagnosticBar";
 import { PresetSelector } from "./PresetSelector";
 import { StatutoryAlertsAndTraps } from "./StatutoryAlertsAndTraps";
 import {
+  SESSION_KEY_RETURN_SKIP,
   STORAGE_KEY_WORKSPACE,
   TekserLockup,
   type SpecialistLevel,
@@ -138,6 +140,14 @@ export function AnalyzeWorkspace() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [hydrated, setHydrated] = useState(false);
 
+  const markSkipIntroOnReturn = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(SESSION_KEY_RETURN_SKIP, "1");
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
   const runCustomContractAudit = useCallback(
     async (
       textToAnalyze: string,
@@ -193,7 +203,7 @@ export function AnalyzeWorkspace() {
     []
   );
 
-  // Hydrate from URL ?deal=... or localStorage (written by Landing Page Check! button)
+  // Hydrate from ?deal=... URL param or localStorage
   useEffect(() => {
     try {
       const searchParams = new URLSearchParams(window.location.search);
@@ -210,6 +220,19 @@ export function AnalyzeWorkspace() {
             getDefaultRecommendedOverrides(decoded.baselineParams)
           );
           if (decoded.rawText) setRawText(decoded.rawText);
+
+          if (decoded.activePresetId) {
+            const foundPreset = dataset.presets.find(
+              (p) => p.id === decoded.activePresetId
+            );
+            if (foundPreset) setRedFlags(foundPreset.extractedRedFlags);
+          } else if (decoded.rawText) {
+            const reparsed = parseContractDeterministicFallback(
+              decoded.rawText,
+              decoded.baselineParams.stateCode
+            );
+            setRedFlags(reparsed.extractedRedFlags);
+          }
         }
       } else {
         const saved = window.localStorage.getItem(STORAGE_KEY_WORKSPACE);
@@ -236,6 +259,12 @@ export function AnalyzeWorkspace() {
               if (foundPreset) {
                 setRedFlags(foundPreset.extractedRedFlags);
               }
+            } else if (parsed.rawText) {
+              const reparsed = parseContractDeterministicFallback(
+                parsed.rawText,
+                parsed.baselineParams.stateCode
+              );
+              setRedFlags(reparsed.extractedRedFlags);
             }
 
             if (parsed.autoRunAnalyze && parsed.rawText?.trim().length >= 20) {
@@ -256,7 +285,6 @@ export function AnalyzeWorkspace() {
     }
   }, [runCustomContractAudit]);
 
-  // Keep localStorage synced when tweaking sliders on /analyze
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -357,16 +385,20 @@ export function AnalyzeWorkspace() {
 
   return (
     <div className="min-h-screen bg-[#F6F6F8] text-[#111014]">
-      {/* Sticky Analytics Top Bar */}
       <header className="sticky top-0 z-30 h-[72px] border-b border-[#E3E2E8] bg-white/85 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-4">
-            <Link href="/" aria-label="Back to tekser ai landing page">
+            <Link
+              href="/"
+              onClick={markSkipIntroOnReturn}
+              aria-label="Back to tekser ai landing page"
+            >
               <TekserLockup variant="on-white" />
             </Link>
             <span className="hidden h-5 w-[1px] bg-[#E3E2E8] sm:inline-block" />
             <Link
               href="/"
+              onClick={markSkipIntroOnReturn}
               className="inline-flex items-center gap-1.5 rounded-[10px] px-3 py-1.5 text-[14px] font-semibold text-[#55545C] transition-colors hover:bg-[#F6F6F8] hover:text-[#111014]"
             >
               <span>←</span>
@@ -399,7 +431,6 @@ export function AnalyzeWorkspace() {
       </header>
 
       <main className="mx-auto max-w-[1280px] space-y-6 px-4 py-8 sm:px-6 lg:px-10">
-        {/* Visual Executive Summary Card with .fold */}
         <section className="fold rounded-[28px] border border-[#E3E2E8] bg-white p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 pr-4">
             <div className="flex flex-wrap items-center gap-2">
@@ -411,7 +442,6 @@ export function AnalyzeWorkspace() {
               </span>
             </div>
 
-            {/* Quick Scenario Switcher Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
               {dataset.presets.map((preset) => (
                 <button
@@ -430,7 +460,6 @@ export function AnalyzeWorkspace() {
             </div>
           </div>
 
-          {/* 3-Step Visual Money Story */}
           <div className="mt-6 grid grid-cols-1 gap-4 rounded-[20px] border border-[#E3E2E8] bg-[#FBFBFC] p-5 md:grid-cols-3">
             <div>
               <span className="text-[12px] font-semibold tracking-[0.06em] text-[#55545C] uppercase">
@@ -490,7 +519,6 @@ export function AnalyzeWorkspace() {
           </div>
         </section>
 
-        {/* Collapsible Upload / Custom Text Drawer */}
         {showInputDrawer && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -524,16 +552,13 @@ export function AnalyzeWorkspace() {
           </div>
         )}
 
-        {/* 3-Step Micro-Diagnostic Bar */}
         <MicroDiagnosticBar
           params={baselineParams}
           onUpdateParams={handleUpdateBaselineParams}
         />
 
-        {/* 4 Visual KPI Cards */}
         <KpiScoreboard comparison={comparison} />
 
-        {/* Visual Waterfall Chart + 60fps Counter-Offer Sliders */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <LeakageChart comparison={comparison} />
@@ -554,7 +579,6 @@ export function AnalyzeWorkspace() {
           </div>
         </div>
 
-        {/* Clause-by-Clause Traps & Copyable Counter-Offer Scripts */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <StatutoryAlertsAndTraps

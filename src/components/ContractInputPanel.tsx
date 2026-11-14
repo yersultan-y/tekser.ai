@@ -33,6 +33,38 @@ function redactSensitiveClientData(input: string): string {
     );
 }
 
+function extractReadableUploadText(
+  rawResult: string,
+  fileName: string
+): { text: string; binaryNotice: string | null } {
+  const isBinaryContainer =
+    rawResult.startsWith("%PDF-") || rawResult.startsWith("PK\u0003\u0004");
+
+  if (!isBinaryContainer) {
+    return { text: rawResult.slice(0, 25000), binaryNotice: null };
+  }
+
+  const readableChunks =
+    rawResult.match(/[A-Za-z0-9$%.,;:'"()\-\/\s]{12,}/g) ?? [];
+  const cleaned = readableChunks
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 25000);
+
+  if (cleaned.length >= 60) {
+    return {
+      text: cleaned,
+      binaryNotice: `Extracted readable text from ${fileName}. Verify key figures below or paste plain text for compressed PDFs.`,
+    };
+  }
+
+  return {
+    text: "",
+    binaryNotice: `${fileName} appears to be a compressed PDF/DOCX file. Please paste the contract text directly or upload a .TXT / .MD file.`,
+  };
+}
+
 export function ContractInputPanel({
   rawText,
   onRawTextChange,
@@ -45,6 +77,7 @@ export function ContractInputPanel({
 }: ContractInputPanelProps) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [redactedFeedback, setRedactedFeedback] = useState(false);
+  const [uploadNotice, setUploadNotice] = useState<string | null>(null);
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -53,7 +86,14 @@ export function ContractInputPanel({
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
-        onRawTextChange(reader.result.slice(0, 25000));
+        const { text, binaryNotice } = extractReadableUploadText(
+          reader.result,
+          file.name
+        );
+        setUploadNotice(binaryNotice);
+        if (text.length > 0) {
+          onRawTextChange(text);
+        }
       }
     };
     reader.readAsText(file);
@@ -67,14 +107,14 @@ export function ContractInputPanel({
   };
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="flex h-full flex-col justify-between rounded-[20px] border border-[#E3E2E8] bg-white p-5 sm:p-6">
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-slate-700">
+            <span className="inline-flex items-center rounded-full bg-[#F6F6F8] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#55545C]">
               CUSTOM LIVE CONTRACT INPUT
             </span>
-            <h2 className="mt-1.5 text-base font-bold text-slate-900">
+            <h2 className="mt-1.5 text-base font-bold text-[#111014]">
               Paste Contract Text or Upload File (.TXT / .MD)
             </h2>
           </div>
@@ -83,24 +123,24 @@ export function ContractInputPanel({
             <button
               type="button"
               onClick={handleRedactNames}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-[10px] border border-[#CFCED6] bg-[#F6F6F8] px-2.5 py-1.5 text-xs font-semibold text-[#111014] hover:bg-[#EEEEF2]"
             >
               {redactedFeedback
                 ? "✓ Names/PII Redacted"
-                : "🛡 Redact Names (Privacy Guard)"}
+                : "Redact Names (Privacy Guard)"}
             </button>
 
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="rounded-[10px] border border-[#CFCED6] bg-[#F6F6F8] px-2.5 py-1.5 text-xs font-semibold text-[#111014] hover:bg-[#EEEEF2]"
             >
               Upload .TXT / .MD
             </button>
             <input
               ref={fileInputRef}
               type="file"
-              accept=".txt,.md,.csv,.text"
+              accept=".txt,.md,.csv,.text,.pdf,.docx"
               onChange={handleFileUpload}
               className="hidden"
               aria-label="Upload contract text file"
@@ -114,20 +154,23 @@ export function ContractInputPanel({
         <textarea
           id="contract-raw-input"
           value={rawText}
-          onChange={(e) => onRawTextChange(e.target.value.slice(0, 25000))}
+          onChange={(e) => {
+            setUploadNotice(null);
+            onRawTextChange(e.target.value.slice(0, 25000));
+          }}
           rows={9}
           placeholder="Paste a Freelance Statement of Work, Job Offer Letter, or Residential Apartment Lease here..."
-          className="w-full rounded-xl border border-slate-300 bg-slate-50/70 p-3.5 font-mono text-xs leading-relaxed text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 focus:outline-none"
+          className="w-full rounded-[14px] border border-[#CFCED6] bg-[#F6F6F8] p-3.5 font-mono text-xs leading-relaxed text-[#111014] placeholder:text-[#6B6A73] focus:border-[#6E56FF] focus:bg-white focus:outline-none"
         />
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B6A73]">
           <span>
             {rawText.length.toLocaleString("en-US")} / 25,000 characters
           </span>
           <div className="flex items-center gap-2">
             <label
               htmlFor="input-state-override"
-              className="font-semibold text-slate-600"
+              className="font-semibold text-[#55545C]"
             >
               Governing State:
             </label>
@@ -135,7 +178,7 @@ export function ContractInputPanel({
               id="input-state-override"
               value={selectedState}
               onChange={(e) => onStateChange(e.target.value as USStateCode)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none"
+              className="rounded-[10px] border border-[#CFCED6] bg-white px-2.5 py-1 text-xs font-semibold text-[#111014] focus:border-[#6E56FF] focus:outline-none"
             >
               {US_STATE_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
@@ -146,24 +189,30 @@ export function ContractInputPanel({
           </div>
         </div>
 
+        {uploadNotice && (
+          <div className="mt-3 rounded-[10px] border border-[#B54708]/25 bg-[#FFF6E5] px-3 py-2 text-xs font-medium text-[#B54708]">
+            {uploadNotice}
+          </div>
+        )}
+
         {errorMessage && (
-          <div className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+          <div className="mt-3 rounded-[10px] border border-[#B42318]/25 bg-[#FEF1F0] px-3 py-2 text-xs font-medium text-[#B42318]">
             {errorMessage}
           </div>
         )}
 
         {analysisBanner && (
           <div
-            className={`mt-3 rounded-lg border px-3 py-2 text-xs ${
+            className={`mt-3 rounded-[10px] border px-3 py-2 text-xs ${
               analysisBanner.source === "gemini"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-amber-200 bg-amber-50 text-amber-900"
+                ? "border-[#067647]/25 bg-[#ECFDF3] text-[#067647]"
+                : "border-[#B54708]/25 bg-[#FFF6E5] text-[#B54708]"
             }`}
           >
             <span className="font-bold">
               {analysisBanner.source === "gemini"
-                ? `Tekser.ai AI Extracted (${analysisBanner.modelUsed}) + Quant Engine:`
-                : `Tekser.ai Deterministic Parser (${analysisBanner.modelUsed}):`}
+                ? `tekser ai Extracted (${analysisBanner.modelUsed}) + Quant Engine:`
+                : `tekser ai Deterministic Parser (${analysisBanner.modelUsed}):`}
             </span>{" "}
             {analysisBanner.warning ??
               "Commercial terms extracted and evaluated mathematically with zero LLM arithmetic."}
@@ -176,7 +225,7 @@ export function ContractInputPanel({
           type="button"
           onClick={() => void onAnalyze()}
           disabled={isAnalyzing || rawText.trim().length < 20}
-          className="w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+          className="h-12 w-full rounded-[14px] bg-[#6E56FF] px-4 text-sm font-bold text-white transition-colors hover:bg-[#5A41F0] disabled:cursor-not-allowed disabled:bg-[#CFCED6]"
         >
           {isAnalyzing
             ? "Extracting Terms & Computing Risk Math..."
