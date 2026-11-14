@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "2026.1.0",
+  "currency": "USD",
+  "benchmarkYear": 2026,
+  "presets": [
+    {
+      "id": "freelance-sow-austin-tx",
+      "shortLabel": "1. Freelance SOW ($8.5K)",
+      "badge": "FREELANCE / 1099 SOW · AUSTIN, TX",
+      "personaTitle": "$8,500 Brand & Web Design Agreement",
+      "personaAge": 29,
+      "personaRole": "Independent Product & Brand Designer",
+      "cityStateLabel": "Austin, TX",
+      "trapPreview": [
+        "Net-60 payment terms + 0% late fee",
+        "Unlimited revisions ('sole satisfaction')",
+        "0% kill fee + immediate IP transfer"
+      ],
+      "rawContractText": "STATEMENT OF WORK & INDEPENDENT CONTRACTOR AGREEMENT (Governing Law: State of Texas)\n\n1. SCOPE & COMPENSATION: Client (Meridian Consumer Labs, Austin, TX) engages Contractor for a comprehensive brand identity and marketing web redesign (estimated 100 hours) for a fixed Total Project Fee of $8,500.00.\n\n2. PAYMENT TERMS: Contractor shall invoice 100% upon final delivery. Payment shall be due Net-60 (60 calendar days following Client's receipt of an undisputed invoice), with 0% late payment interest.\n\n3. REVISIONS & ACCEPTANCE: Contractor shall provide unlimited revisions to all deliverables until accepted in Client's sole satisfaction without additional compensation.\n\n4. TERMINATION & KILL FEE: Client may terminate this Agreement for convenience at any time upon written notice with no kill fee (0% cancellation fee) payable for unbilled or reserved calendar capacity.\n\n5. INTELLECTUAL PROPERTY: All deliverables shall constitute a work-made-for-hire, and all copyright and intellectual property rights vest immediately in Client upon creation prior to payment.",
+      "params": {
+        "dealType": "FREELANCE_SOW",
+        "dealTitle": "Brand & Web Design SOW — Meridian Labs (Austin, TX)",
+        "stateCode": "TX",
+        "headlineAmountUSD": 8500,
+        "monthlyRentUSD": 0,
+        "estimatedHours": 100,
+        "capitalCostAPR": 0.2236,
+        "include1099TaxDrag": false,
+        "paymentTermsDays": 60,
+        "revisionsCap": null,
+        "killFeePct": 0,
+        "lateFeeMonthlyPct": 0,
+        "ipTransferUponPayment": false,
+        "clawbackAmountUSD": 0,
+        "clawbackMonths": 0,
+        "isClawbackProrated": true,
+        "rsuYear1ValueUSD": 0,
+        "rsuCliffMonths": 0,
+        "match401kPct": 0,
+        "nonCompeteMonths": 0,
+        "securityDepositUSD": 0,
+        "junkFeesMonthlyUSD": 0,
+        "autoRenewalNoticeDays": 0,
+        "moveOutChecklistProtected": false
+      },
+      "recommendedCounterOffer": {
+        "paymentTermsDays": 15,
+        "revisionsCap": 2,
+        "killFeePct": 0.25,
+        "lateFeeMonthlyPct": 0.015,
+        "ipTransferUponPayment": true
+      },
+      "extractedRedFlags": [
+        {
+          "id": "tx-sow-net60",
+          "title": "Net-60 Payment Delay with 0% Late Penalty",
+          "severity": "HIGH",
+          "originalClauseQuote": "Section 2: Payment shall be due Net-60 (60 calendar days following Client's receipt of an undisputed invoice), with 0% late payment interest.",
+          "plainEnglishWhyItHurts": "Wait time averages 76.2 days including delinquency risk, turning you into an interest-free lender on your 22.36% APR credit line."
+        },
+        {
+          "id": "tx-sow-unlimited-revs",
+          "title": "Unlimited Revisions Until 'Sole Satisfaction'",
+          "severity": "CRITICAL",
+          "originalClauseQuote": "Section 3: Contractor shall provide unlimited revisions to all deliverables until accepted in Client's sole satisfaction without additional compensation.",
+          "plainEnglishWhyItHurts": "Uncapped subjective rounds statistically add 28.0 unpaid hours (28% scope creep), destroying your effective hourly rate."
+        },
+        {
+          "id": "tx-sow-zero-kill",
+          "title": "0% Kill Fee + Immediate Work-Made-For-Hire IP Transfer",
+          "severity": "HIGH",
+          "originalClauseQuote": "Section 4 & 5: Client may terminate with no kill fee (0% cancellation fee)... IP rights vest immediately in Client upon creation prior to payment.",
+          "plainEnglishWhyItHurts": "Exposes you to uncompensated project cancellation and strips copyright leverage before final payment clears."
+        }
+      ],
+      "initialLedgerSeed": {
+        "revisionsUsed": 1,
+        "revisionsAllowed": 2,
+        "milestoneInvoiceAmountUSD": 4250,
+        "invoiceDaysUntilDue": 14,
+        "leaseNoticeWindowDaysRemaining": 0
+      }
+    },
+    {
+      "id": "job-offer-sf-ca",
+      "shortLabel": "2. Tech Job Offer ($145K)",
+      "badge": "TECH JOB OFFER · SAN FRANCISCO, CA",
+      "personaTitle": "$145,000 Senior Product Analyst Offer",
+      "personaAge": 32,
+      "personaRole": "Senior Product Analytics Lead",
+      "cityStateLabel": "San Francisco, CA",
+      "trapPreview": [
+        "$15K unprorated 24-mo gross clawback",
+        "12-mo non-compete (Statutorily VOID in CA!)",
+        "$24K RSU 12-mo cliff + 2% 401(k) match"
+      ],
+      "rawContractText": "OFFER OF EMPLOYMENT (Governing Law: State of California — San Francisco, CA)\n\n1. BASE COMPENSATION: Annual Base Salary of $145,000.00 payable semi-monthly for full-time exempt employment (2,080 standard annual hours).\n\n2. SIGNING BONUS & CLAWBACK: You will receive a $15,000.00 signing bonus. If you voluntarily terminate employment within 24 months of your start date, you must repay 100% of the gross signing bonus (unprorated repayment trap).\n\n3. EQUITY & RETIREMENT BENEFITS: Subject to Board approval, you will receive an initial RSU equity grant with Year-1 value of $24,000.00 subject to a strict 12-month cliff (0% vesting prior to Month 12). Employer provides a 2% 401(k) match.\n\n4. POST-EMPLOYMENT NON-COMPETE: For 12 months following separation for any reason, Employee agrees not to render services to any competing analytics platform within North America.",
+      "params": {
+        "dealType": "JOB_OFFER",
+        "dealTitle": "Senior Product Analyst Offer — BayScale Tech (San Francisco, CA)",
+        "stateCode": "CA",
+        "headlineAmountUSD": 145000,
+        "monthlyRentUSD": 0,
+        "estimatedHours": 2080,
+        "capitalCostAPR": 0.2236,
+        "include1099TaxDrag": false,
+        "paymentTermsDays": 0,
+        "revisionsCap": null,
+        "killFeePct": 0,
+        "lateFeeMonthlyPct": 0,
+        "ipTransferUponPayment": true,
+        "clawbackAmountUSD": 15000,
+        "clawbackMonths": 24,
+        "isClawbackProrated": false,
+        "rsuYear1ValueUSD": 24000,
+        "rsuCliffMonths": 12,
+        "match401kPct": 0.02,
+        "nonCompeteMonths": 12,
+        "securityDepositUSD": 0,
+        "junkFeesMonthlyUSD": 0,
+        "autoRenewalNoticeDays": 0,
+        "moveOutChecklistProtected": false
+      },
+      "recommendedCounterOffer": {
+        "match401kPct": 0.04,
+        "rsuCliffMonths": 6,
+        "clawbackMonths": 12,
+        "isClawbackProrated": true,
+        "nonCompeteMonths": 0
+      },
+      "extractedRedFlags": [
+        {
+          "id": "ca-job-void-noncompete",
+          "title": "12-Month Non-Compete — STATUTORILY VOID Under CA Law",
+          "severity": "CRITICAL",
+          "originalClauseQuote": "Section 4: For 12 months following separation for any reason, Employee agrees not to render services to any competing analytics platform.",
+          "plainEnglishWhyItHurts": "California Bus. & Prof. Code § 16600 (SB 699 / AB 1076) renders employee non-competes 100% void. Delete immediately without conceding salary."
+        },
+        {
+          "id": "ca-job-gross-clawback",
+          "title": "24-Month Unprorated Gross Signing-Bonus Clawback ($15,000)",
+          "severity": "CRITICAL",
+          "originalClauseQuote": "Section 2: If you voluntarily terminate employment within 24 months, you must repay 100% of the gross signing bonus (unprorated).",
+          "plainEnglishWhyItHurts": "Leaving at Month 23 forces you to repay pre-tax gross cash out of post-tax savings (22% cross-year tax trap)."
+        },
+        {
+          "id": "ca-job-rsu-401k",
+          "title": "12-Month RSU Vesting Cliff + Sub-Benchmark 2% 401(k) Match",
+          "severity": "HIGH",
+          "originalClauseQuote": "Section 3: Year-1 value of $24,000.00 subject to a strict 12-month cliff... Employer provides a 2% 401(k) match.",
+          "plainEnglishWhyItHurts": "Trailing market 4% 401(k) match costs $2,900/yr in guaranteed retirement cash, while a 12-month cliff leaves $24K unvested all year."
+        }
+      ],
+      "initialLedgerSeed": {
+        "revisionsUsed": 0,
+        "revisionsAllowed": 2,
+        "milestoneInvoiceAmountUSD": 15000,
+        "invoiceDaysUntilDue": 30,
+        "leaseNoticeWindowDaysRemaining": 0
+      }
+    },
+    {
+      "id": "apartment-lease-miami-fl",
+      "shortLabel": "3. Apartment Lease ($2,950/mo)",
+      "badge": "APARTMENT LEASE · MIAMI, FL",
+      "personaTitle": "$2,950/mo 1BR Luxury Apartment Lease",
+      "personaAge": 27,
+      "personaRole": "Urban Renter & Operations Associate",
+      "cityStateLabel": "Miami, FL (Switchable to CA / NY)",
+      "trapPreview": [
+        "$5,900 upfront deposit (2× rent lockup)",
+        "$145/mo mandatory junk fee bundle ($1,740/yr)",
+        "60-day auto-renewal notice + withholding risk"
+      ],
+      "rawContractText": "RESIDENTIAL APARTMENT LEASE AGREEMENT (Governing Law: State of Florida — Miami, FL)\n\n1. PREMISES & BASE RENT: Landlord leases Unit 14B for 12 months at a Monthly Rent of $2,950.00 ($35,400.00 annual base rent).\n\n2. SECURITY DEPOSIT: Prior to move-in, Tenant shall remit a Security Deposit of $5,900.00 (equal to 2 months' rent).\n\n3. MANDATORY MONTHLY AMENITY & SERVICE BUNDLE: In addition to base rent, Tenant shall pay mandatory monthly fees totaling $145.00/mo ($35 valet trash, $75 technology package, $25 amenity fee, $10 pest admin fee).\n\n4. AUTO-RENEWAL & NOTICE TO VACATE: This Lease shall automatically renew unless Tenant delivers 60-day advance written notice prior to lease expiration.",
+      "params": {
+        "dealType": "APARTMENT_LEASE",
+        "dealTitle": "1BR Luxury Lease — Brickell Bay Residences (Miami, FL)",
+        "stateCode": "FL",
+        "headlineAmountUSD": 35400,
+        "monthlyRentUSD": 2950,
+        "estimatedHours": 12,
+        "capitalCostAPR": 0.2236,
+        "include1099TaxDrag": false,
+        "paymentTermsDays": 0,
+        "revisionsCap": null,
+        "killFeePct": 0,
+        "lateFeeMonthlyPct": 0,
+        "ipTransferUponPayment": true,
+        "clawbackAmountUSD": 0,
+        "clawbackMonths": 0,
+        "isClawbackProrated": true,
+        "rsuYear1ValueUSD": 0,
+        "rsuCliffMonths": 0,
+        "match401kPct": 0,
+        "nonCompeteMonths": 0,
+        "securityDepositUSD": 5900,
+        "junkFeesMonthlyUSD": 145,
+        "autoRenewalNoticeDays": 60,
+        "moveOutChecklistProtected": false
+      },
+      "recommendedCounterOffer": {
+        "securityDepositUSD": 2950,
+        "junkFeesMonthlyUSD": 25,
+        "autoRenewalNoticeDays": 30,
+        "moveOutChecklistProtected": true
+      },
+      "extractedRedFlags": [
+        {
+          "id": "fl-lease-deposit",
+          "title": "$5,900 Double Security Deposit Lockup (Illegal in CA / NY / MA)",
+          "severity": "HIGH",
+          "originalClauseQuote": "Section 2: Tenant shall remit a Security Deposit of $5,900.00 (equal to 2 months' rent).",
+          "plainEnglishWhyItHurts": "Ties up $5,900 of liquid cash across 12 months plus statutory return delay, and violates 1-month caps if leased in CA, NY, or MA."
+        },
+        {
+          "id": "fl-lease-junk-fees",
+          "title": "$145/mo Mandatory Junk Fee Bundle ($1,740/yr Hidden Rent)",
+          "severity": "CRITICAL",
+          "originalClauseQuote": "Section 3: Tenant shall pay mandatory monthly fees totaling $145.00/mo ($35 valet trash, $75 technology package, $25 amenity, $10 pest).",
+          "plainEnglishWhyItHurts": "Raises true monthly rent cost by nearly $145/mo above the advertised $2,950 listing price."
+        },
+        {
+          "id": "fl-lease-60d-notice",
+          "title": "60-Day Auto-Renewal Notice Trap & Deposit Withholding Risk",
+          "severity": "MEDIUM",
+          "originalClauseQuote": "Section 4: This Lease shall automatically renew unless Tenant delivers 60-day advance written notice.",
+          "plainEnglishWhyItHurts": "Creates a high penalty rollover window and exposes your deposit without timestamped move-out documentation."
+        }
+      ],
+      "initialLedgerSeed": {
+        "revisionsUsed": 0,
+        "revisionsAllowed": 2,
+        "milestoneInvoiceAmountUSD": 5900,
+        "invoiceDaysUntilDue": 30,
+        "leaseNoticeWindowDaysRemaining": 58
+      }
+    }
+  ]
+}

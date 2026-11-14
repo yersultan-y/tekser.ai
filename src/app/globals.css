@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #111014;
+  --white: #ffffff;
+  --violet-50: #f4f2ff;
+  --violet-100: #e9e5ff;
+  --violet-200: #d3cbff;
+  --violet-300: #b3a6ff;
+  --violet-500: #6e56ff;
+  --violet-600: #5a41f0;
+  --violet-700: #4a33d9;
+  --gray-25: #fbfbfc;
+  --gray-50: #f6f6f8;
+  --gray-100: #eeeef2;
+  --gray-200: #e3e2e8;
+  --gray-300: #cfced6;
+  --gray-500: #6b6a73;
+  --gray-700: #55545c;
+  --safe: #067647;
+  --safe-bg: #ecfdf3;
+  --warn: #b54708;
+  --warn-bg: #fff6e5;
+  --risk: #b42318;
+  --risk-bg: #fef1f0;
+  --info: #4a33d9;
+  --info-bg: #f4f2ff;
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+  --r-full: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  background-color: var(--white);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+::selection {
+  background: var(--violet-100);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--violet-500);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+/* Signature folded top-right corner motif */
+.fold {
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.fold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--violet-100);
+  border-bottom-left-radius: 8px;
+  pointer-events: none;
+}
+
+input[type="range"] {
+  accent-color: var(--violet-500);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Infinite Marquee & Right-to-Left Carousel Keyframes */
+@keyframes tekser-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tekser-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-14px) scale(1.08);
+  }
+  75% {
+    transform: translateY(3px) scale(0.98);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tekser-cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-tekser-marquee {
+  display: flex;
+  width: max-content;
+  animation: tekser-marquee 24s linear infinite;
+}
+
+.animate-tekser-carousel {
+  display: flex;
+  width: max-content;
+  animation: tekser-marquee 38s linear infinite;
+}
+
+.animate-tekser-carousel:hover {
+  animation-play-state: paused;
+}
+
+.animate-tekser-bounce {
+  animation: tekser-bounce 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-tekser-cursor {
+  animation: tekser-cursor-blink 0.55s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tekser-marquee,
+  .animate-tekser-carousel,
+  .animate-tekser-bounce {
+    animation: none !important;
+  }
+}
